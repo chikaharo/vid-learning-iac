@@ -67,9 +67,9 @@ locals {
   ## RDS:
   aurora_settings = {
     # instance_count      = 1
-    master_username     = "root"
-    engine              = "aurora-mysql"
-    engine_version      = "8.0"
+    master_username     = "postgres"
+    engine              = "aurora-postgresql"
+    engine_version      = "17.0"
     storage_encrypted   = true
     deletion_protection = false
   }

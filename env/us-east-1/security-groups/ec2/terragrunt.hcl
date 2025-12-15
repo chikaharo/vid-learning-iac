@@ -33,16 +33,11 @@ inputs = {
   egress_ipv6_cidr_blocks = []
   ingress_cidr_blocks     = ["0.0.0.0/0"]
 
-  ingress_with_source_security_group_id = [
-    # {
-    #   rule                     = "mysql-tcp"
-    #   description              = "allow access DB from API"
-    #   source_security_group_id = dependency.sg_api.outputs.security_group_id
-    # },
-    # {
-    #   rule                     = "all"
-    #   description              = "allow access ${local.common.name} from all"
-    #   source_security_group_id = dependency.sg_ecs_alb.outputs.security_group_id
-    # }
+  ingress_with_cidr_blocks = [for k, v in local.whitelist_ips :
+    {
+      cidr_blocks = v
+      description = "${upper(k)} - HTTP"
+      rule        = "ssh-tcp"
+    }
   ]
 }

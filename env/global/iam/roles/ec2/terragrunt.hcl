@@ -18,7 +18,7 @@ inputs = {
   role_name               = "${local.common.name}-role"
   role_description        = ""
   trusted_role_services   = ["ecs.amazonaws.com"]
-  create_instance_profile = false
+  create_instance_profile = true
   custom_role_policy_arns = [
     "arn:aws:iam::aws:policy/service-role/AmazonEC2ContainerServiceRole",
   ]

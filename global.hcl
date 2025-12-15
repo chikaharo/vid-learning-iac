@@ -24,6 +24,8 @@ locals {
 
     # Japan Office
     "HBLAB JP" = "182.169.71.59/32"
+
+    "GITHub Runner" = "0.0.0.0/0"
   }
 
   ## Others:
